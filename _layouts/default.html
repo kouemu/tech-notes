@@ -3,15 +3,64 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ page.title | escape }} | kouemu</title>
-<link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=2">
+<body id="top"{% if page.parent or page.key %} class="docs"{% endif %}>
 <header><a href="{{ '/' | relative_url }}"><b>∿</b> kouemu / Tech Notes</a><a href="https://github.com/kouemu/tech-notes">GitHub ↗</a></header>
-<main>
 {% if page.parent or page.key %}
-{% assign topic = site.pages | where: 'key', page.parent | first %}
+{% assign key = page.parent | default: page.key %}
+{% assign topic = site.pages | where: 'key', key | first %}
+{% assign notes = site.pages | where: 'parent', key | sort: 'order' %}
+<div class="shell">
+<aside>
+<details open id="index">
+<summary>記事インデックス <span>{{ notes.size }}</span></summary>
+<nav aria-label="記事インデックス">
+<a class="home" href="{{ topic.url | relative_url }}"{% if page.key %} aria-current="page"{% endif %}>{{ topic.title | escape }}</a>
+<input hidden type="search" aria-label="記事名で絞り込み" placeholder="記事名で絞り込み" id="filter">
+{% for n in notes %}
+<a class="entry" href="{{ n.url | relative_url }}"{% if page.url == n.url %} aria-current="page"{% assign before = forloop.index0 | minus: 1 %}{% unless forloop.first %}{% assign prevNote = notes[before] %}{% endunless %}{% assign nextNote = notes[forloop.index] %}{% endif %}>{{ n.title | escape }}</a>
+{% endfor %}
+<p hidden role="status" id="empty">該当する記事はありません。</p>
+</nav>
+</details>
+</aside>
+<main>
 <nav aria-label="現在位置"><a href="{{ '/' | relative_url }}">まとめサイト一覧</a> ／ {% if page.parent %}<a href="{{ topic.url | relative_url }}">{{ topic.title | escape }}</a> ／ {% endif %}{{ page.title | escape }}</nav>
 <h1>{{ page.title | escape }}</h1>
-{% endif %}
 {{ content }}
-{% if page.parent %}<a class="back" href="{{ topic.url | relative_url }}">← {{ topic.title | escape }}の記事一覧に戻る</a>{% elsif page.key %}<a class="back" href="{{ '/' | relative_url }}">← まとめサイト一覧に戻る</a>{% endif %}
+{% if page.key %}<p hidden id="noResults">該当する記事はありません。インデックスの検索欄を空にしてください。</p>{% endif %}
+{% if page.parent %}
+<nav class="pager" aria-label="前後の記事">
+{% if prevNote %}<a href="{{ prevNote.url | relative_url }}">← 前の記事<strong>{{ prevNote.title | escape }}</strong></a>{% endif %}
+{% if nextNote %}<a class="next" href="{{ nextNote.url | relative_url }}">次の記事 →<strong>{{ nextNote.title | escape }}</strong></a>{% endif %}
+</nav>
+{% endif %}
+<footer><a href="{% if page.parent %}{{ topic.url | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">← {% if page.parent %}記事一覧{% else %}まとめサイト一覧{% endif %}</a><a href="#top">ページ上部へ ↑</a></footer>
 </main>
+</div>
+<script>
+const panel = document.querySelector('#index');
+const mobile = matchMedia('(max-width: 800px)');
+function adapt(){ panel.open = !mobile.matches; }
+adapt();
+mobile.addEventListener('change', adapt);
+const field = document.querySelector('#filter');
+field.hidden = false;
+const normalize = s => s.normalize('NFKC').toLowerCase().trim();
+function filterNotes(){
+  const query = normalize(field.value);
+  for(const a of document.querySelectorAll('.entry,main .row')){
+    a.hidden = !normalize((a.querySelector('strong') || a).textContent).includes(query);
+  }
+  document.querySelector('#empty').hidden = !query || !!document.querySelector('.entry:not([hidden])');
+  const message = document.querySelector('#noResults');
+  if(message) message.hidden = document.querySelector('#empty').hidden;
+}
+field.addEventListener('input',filterNotes);
+window.addEventListener('pageshow', filterNotes);
+</script>
+{% else %}
+<main>{{ content }}</main>
+{% endif %}
+</body>
 </html>
