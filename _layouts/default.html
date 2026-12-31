@@ -8,10 +8,10 @@
 <main>
 {% if page.parent or page.key %}
 {% assign topic = site.pages | where: 'key', page.parent | first %}
-<nav aria-label="現在位置"><a href="{{ '/' | relative_url }}">テーマ一覧</a> ／ {% if page.parent %}<a href="{{ topic.url | relative_url }}">{{ topic.title | escape }}</a> ／ {% endif %}{{ page.title | escape }}</nav>
+<nav aria-label="現在位置"><a href="{{ '/' | relative_url }}">まとめサイト一覧</a> ／ {% if page.parent %}<a href="{{ topic.url | relative_url }}">{{ topic.title | escape }}</a> ／ {% endif %}{{ page.title | escape }}</nav>
 <h1>{{ page.title | escape }}</h1>
 {% endif %}
 {{ content }}
-{% if page.parent %}<a class="back" href="{{ topic.url | relative_url }}">← {{ topic.title | escape }}の記事一覧に戻る</a>{% elsif page.key %}<a class="back" href="{{ '/' | relative_url }}">← テーマ一覧に戻る</a>{% endif %}
+{% if page.parent %}<a class="back" href="{{ topic.url | relative_url }}">← {{ topic.title | escape }}の記事一覧に戻る</a>{% elsif page.key %}<a class="back" href="{{ '/' | relative_url }}">← まとめサイト一覧に戻る</a>{% endif %}
 </main>
 </html>
