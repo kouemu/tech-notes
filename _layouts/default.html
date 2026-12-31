@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ page.title | escape }} | kouemu</title>
-<link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=2">
+<link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=5">
 <body id="top"{% if page.parent or page.key %} class="docs"{% endif %}>
 <header><a href="{{ '/' | relative_url }}"><b>∿</b> kouemu / Tech Notes</a><a href="https://github.com/kouemu/tech-notes">GitHub ↗</a></header>
 {% if page.parent or page.key %}
@@ -16,9 +16,9 @@
 <summary>記事インデックス <span>{{ notes.size }}</span></summary>
 <nav aria-label="記事インデックス">
 <a class="home" href="{{ topic.url | relative_url }}"{% if page.key %} aria-current="page"{% endif %}>{{ topic.title | escape }}</a>
-<input hidden type="search" aria-label="記事名で絞り込み" placeholder="記事名で絞り込み" id="filter">
+<input hidden type="search" aria-label="記事名・関数名・FXで検索" placeholder="記事名・関数名・FXで検索" id="filter">
 {% for n in notes %}
-<a class="entry" href="{{ n.url | relative_url }}"{% if page.url == n.url %} aria-current="page"{% assign before = forloop.index0 | minus: 1 %}{% unless forloop.first %}{% assign prevNote = notes[before] %}{% endunless %}{% assign nextNote = notes[forloop.index] %}{% endif %}>{{ n.title | escape }}</a>
+<a class="entry" data-tags="{{ n.summary | escape }} {{ n.keywords | escape }}" href="{{ n.url | relative_url }}"{% if page.url == n.url %} aria-current="page"{% assign before = forloop.index0 | minus: 1 %}{% unless forloop.first %}{% assign prevNote = notes[before] %}{% endunless %}{% assign nextNote = notes[forloop.index] %}{% endif %}>{{ n.title | escape }}</a>
 {% endfor %}
 <p hidden role="status" id="empty">該当する記事はありません。</p>
 </nav>
@@ -50,13 +50,20 @@ const normalize = s => s.normalize('NFKC').toLowerCase().trim();
 function filterNotes(){
   const query = normalize(field.value);
   for(const a of document.querySelectorAll('.entry,main .row')){
-    a.hidden = !normalize((a.querySelector('strong') || a).textContent).includes(query);
+    a.hidden = !normalize(a.textContent+' '+(a.dataset.tags||'')).includes(query);
   }
   document.querySelector('#empty').hidden = !query || !!document.querySelector('.entry:not([hidden])');
   const message = document.querySelector('#noResults');
   if(message) message.hidden = document.querySelector('#empty').hidden;
 }
 field.addEventListener('input',filterNotes);
+for(const pre of document.querySelectorAll('main pre')){
+ const button=document.createElement('button');
+ button.textContent='コードをコピー';
+ button.className='copy';
+ button.onclick=async()=>{try{await navigator.clipboard.writeText(pre.innerText);button.textContent='コピー済み'}catch{button.textContent='手動で選択してください'}setTimeout(()=>button.textContent='コードをコピー',1800)};
+ pre.before(button);
+}
 window.addEventListener('pageshow', filterNotes);
 </script>
 {% else %}

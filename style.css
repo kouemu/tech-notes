@@ -52,3 +52,15 @@ main img{max-width:100%;height:auto}
 aside{position:static;margin-bottom:22px;max-height:60vh}
 summary{position:sticky;top:0;background:white}
 }
+
+main{min-width:0}main h2{border-bottom:1px solid #ced8e8;padding-bottom:8px}main h3{margin-top:1.8em}main p,main li{line-height:1.95}main a{color:#204fcc}main .row{color:#142443}
+main :not(pre)>code{background:#e7edfa;color:#193e89;border-radius:5px;padding:2px 5px}pre{font:14px/1.65 Consolas,monospace;white-space:pre;tab-size:2}blockquote{margin:20px 0;background:#ecf2ff;border-left:4px solid #3263ce;padding:6px 18px}
+main table{display:block;overflow:auto;border-collapse:collapse;background:white;font-size:15px}th,td{padding:10px 14px;border:1px solid #dbe2ef;text-align:left;min-width:8em}th{background:#e7edfa}main details,.tool{padding:16px;background:white;border:1px solid #ced8e8;border-radius:12px;margin:16px 0}main summary{padding:2px}button,select{cursor:pointer;border-radius:8px;color:#1743ad;background:white;border:1px solid #bfd0ed;padding:9px 14px;font:inherit}button:hover{background:#e8efff}.copy{font-size:13px;display:block;margin-left:auto}main input{max-width:100%}main :target{scroll-margin-top:24px}.tool code{overflow-wrap:anywhere;white-space:pre-wrap}.tool a{display:inline-block;margin-right:1em}aside input{font-size:13px}
+
+#stage{position:relative;overflow:hidden;background:#0c2048;border-radius:12px;aspect-ratio:16/9;isolation:isolate;margin:15px 0;container-type:inline-size}
+#stage div{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+#stage .far{color:#4275af;font:bold 22cqw system-ui;letter-spacing:.08em;background:repeating-linear-gradient(90deg,transparent 0 9.8%,#cadeff22 9.8% 10%)}
+#stage .word{font:bold 11cqw system-ui;color:white;letter-spacing:.12em}
+#stage .near{background:linear-gradient(115deg,transparent 23%,#69eed9 23% 25%,transparent 25% 76%,#69eed9 76% 78%,transparent 78%)}
+#stage:after{content:"";position:absolute;inset:8%;border:1px dashed #ffffff66}
+.tool select{max-width:100%}#beats{font-size:14px}#beats td,#beats th{min-width:5em;padding:7px}
