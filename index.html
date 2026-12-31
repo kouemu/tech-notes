@@ -24,11 +24,11 @@ title: 技術ノート
 <path stroke="hsl(190,80%,48%)" d="M0 95 C100 95  90 95 200 70 S300 -25 400 100"/>
 </svg>
 </div>
-<p>実装の手順や検証結果をテーマごとにまとめています。</p>
-<h2>記事一覧</h2>
-{% assign notes = site.pages | where_exp: "item", "item.topic" | sort: "title" %}
-{% for note in notes %}
-<a class="row" href="{{ note.url | relative_url }}">
-<div><small>{{ note.topic | escape }}</small><strong>{{ note.title | escape }}</strong><span>{{ note.summary | escape }}</span></div>
-<i aria-hidden="true">→</i></a>
+<h2>テーマ一覧</h2>
+<div class="grid">
+{% assign topics = site.pages | where: 'layout', 'topic' | sort: 'order' %}
+{% for t in topics %}
+{% assign articles = site.pages | where: 'parent', t.key %}
+<a class="row" href="{{ t.url | relative_url }}"><div><small>0{{ forloop.index }}</small><strong>{{ t.title | escape }}</strong><span>記事 {{ articles.size }} 件</span></div><i aria-hidden="true">→</i></a>
 {% endfor %}
+</div>

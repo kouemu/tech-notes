@@ -1,0 +1,11 @@
+---
+layout: default
+---
+{{ content }}
+<h2>記事一覧</h2>
+{% assign articles = site.pages | where: 'parent', page.key | sort: 'order' %}
+{% for item in articles %}
+<a class="row" href="{{ item.url | relative_url }}"><div><strong>{{ item.title | escape }}</strong><span>{{ item.summary | escape }}</span></div><i aria-hidden="true">→</i></a>
+{% else %}
+<p>記事は準備中です。</p>
+{% endfor %}

@@ -20,3 +20,7 @@ i{font:26px system-ui;color:#2356dd}
 pre{padding:20px;overflow:auto;background:#142443;color:white;border-radius:12px}
 .back{display:inline-block;margin-top:32px}
 @media(max-width:650px){svg{width:27%;top:18px}header a{gap:6px;font-size:12px}.row{padding:18px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,355px),1fr));gap:16px}
+.grid .row{margin:0}
+nav{font-size:14px;margin-bottom:24px;color:#53627b}
+nav a{color:#204fcc}
