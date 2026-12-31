@@ -1,0 +1,34 @@
+---
+layout: default
+title: 技術ノート
+---
+<div class="hero">
+<small>TECH NOTES</small>
+<h1>技術ノート</h1>
+<svg viewBox="0 0 400 140" fill="none" aria-hidden="true">
+<path stroke="hsl(220,80%,48%)" d="M0 50 C100 50  90 -70 200 70 S300 140 400 40"/>
+<path stroke="hsl(218,80%,48%)" d="M0 53 C100 53  90 -59 200 70 S300 129 400 44"/>
+<path stroke="hsl(216,80%,48%)" d="M0 56 C100 56  90 -48 200 70 S300 118 400 48"/>
+<path stroke="hsl(214,80%,48%)" d="M0 59 C100 59  90 -37 200 70 S300 107 400 52"/>
+<path stroke="hsl(212,80%,48%)" d="M0 62 C100 62  90 -26 200 70 S300 96 400 56"/>
+<path stroke="hsl(210,80%,48%)" d="M0 65 C100 65  90 -15 200 70 S300 85 400 60"/>
+<path stroke="hsl(208,80%,48%)" d="M0 68 C100 68  90 -4 200 70 S300 74 400 64"/>
+<path stroke="hsl(206,80%,48%)" d="M0 71 C100 71  90 7 200 70 S300 63 400 68"/>
+<path stroke="hsl(204,80%,48%)" d="M0 74 C100 74  90 18 200 70 S300 52 400 72"/>
+<path stroke="hsl(202,80%,48%)" d="M0 77 C100 77  90 29 200 70 S300 41 400 76"/>
+<path stroke="hsl(200,80%,48%)" d="M0 80 C100 80  90 40 200 70 S300 30 400 80"/>
+<path stroke="hsl(198,80%,48%)" d="M0 83 C100 83  90 51 200 70 S300 19 400 84"/>
+<path stroke="hsl(196,80%,48%)" d="M0 86 C100 86  90 62 200 70 S300 8 400 88"/>
+<path stroke="hsl(194,80%,48%)" d="M0 89 C100 89  90 73 200 70 S300 -3 400 92"/>
+<path stroke="hsl(192,80%,48%)" d="M0 92 C100 92  90 84 200 70 S300 -14 400 96"/>
+<path stroke="hsl(190,80%,48%)" d="M0 95 C100 95  90 95 200 70 S300 -25 400 100"/>
+</svg>
+</div>
+<p>実装の手順や検証結果をテーマごとにまとめています。</p>
+<h2>記事一覧</h2>
+{% assign notes = site.pages | where_exp: "item", "item.topic" | sort: "title" %}
+{% for note in notes %}
+<a class="row" href="{{ note.url | relative_url }}">
+<div><small>{{ note.topic | escape }}</small><strong>{{ note.title | escape }}</strong><span>{{ note.summary | escape }}</span></div>
+<i aria-hidden="true">→</i></a>
+{% endfor %}
