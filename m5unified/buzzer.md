@@ -19,11 +19,15 @@ if (M5.Buzzer.isEnabled() && M5.BtnA.wasPressed())
 
 ## 公開メソッドの宣言
 
-呼び出すときは `M5.Buzzer.` の後にメソッド名と引数を書きます。下記はヘッダーから抜粋した宣言です。型名の前は戻り値ではなく修飾子の場合があります。既定値は呼び出し時に省略できます。
+呼び出すときは `M5.Buzzer.` の後にメソッド名と引数を書きます。下記はヘッダーから抜粋した宣言です。関数名の直前が戻り値の型です。void は値を返しません。既定値は呼び出し時に省略できます。
 
-- `bool isEnabled() const`
-- `bool isPlaying() const`
-- `bool tone(float frequency, uint32_t duration = UINT32_MAX)`
-- `void stop()`
+- `bool isEnabled() const`  
+  ブザーの有効状態を確認。
+- `bool isPlaying() const`  
+  発音中か確認。
+- `bool tone(float frequency, uint32_t duration = UINT32_MAX)`  
+  周波数と時間を指定して発音。
+- `void stop()`  
+  発音を止める。
 
 [公式ヘッダー（161dff3）](https://github.com/m5stack/M5Unified/blob/161dff312b44daf9ffc53d2522c5a26a935c63fd/src/utility/Buzzer_Class.hpp) · [ライセンス](../../m5-license.txt)

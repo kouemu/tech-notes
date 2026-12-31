@@ -26,16 +26,25 @@ if (M5.Touch.isEnabled()) {
 
 ## 公開メソッドの宣言
 
-呼び出すときは `M5.Touch.` の後にメソッド名と引数を書きます。下記はヘッダーから抜粋した宣言です。型名の前は戻り値ではなく修飾子の場合があります。既定値は呼び出し時に省略できます。
+呼び出すときは `M5.Touch.` の後にメソッド名と引数を書きます。下記はヘッダーから抜粋した宣言です。関数名の直前が戻り値の型です。void は値を返しません。既定値は呼び出し時に省略できます。
 
-- `bool isEnabled(void) const`
-- `const m5gfx::touch_point_t& getTouchPointRaw(std::size_t index = 0) const`
-- `const touch_detail_t& getDetail(std::size_t index = 0) const`
-- `std::uint8_t getCount(void) const`
-- `void begin(m5gfx::LGFX_Device* gfx)`
-- `void end(void)`
-- `void setFlickThresh(std::uint16_t distance)`
-- `void setHoldThresh(std::uint16_t msec)`
-- `void update(std::uint32_t msec)`
+- `bool isEnabled(void) const`  
+  タッチ入力の有効状態を確認。
+- `const m5gfx::touch_point_t& getTouchPointRaw(std::size_t index = 0) const`  
+  変換前のタッチ情報を取得。
+- `const touch_detail_t& getDetail(std::size_t index = 0) const`  
+  指定した接触点の座標・状態を参照。
+- `std::uint8_t getCount(void) const`  
+  今回のタッチ情報数を取得。
+- `void begin(m5gfx::LGFX_Device* gfx)`  
+  対象の描画デバイスと関連付ける。
+- `void end(void)`  
+  タッチ処理を終了。
+- `void setFlickThresh(std::uint16_t distance)`  
+  フリック判定に使う移動距離を指定。
+- `void setHoldThresh(std::uint16_t msec)`  
+  長押し判定の時間をミリ秒で設定。
+- `void update(std::uint32_t msec)`  
+  指定時刻に接触点を更新。通常は本体のupdateから呼ばれる。
 
 [公式ヘッダー（161dff3）](https://github.com/m5stack/M5Unified/blob/161dff312b44daf9ffc53d2522c5a26a935c63fd/src/utility/Touch_Class.hpp) · [ライセンス](../../m5-license.txt)

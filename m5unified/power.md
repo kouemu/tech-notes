@@ -27,42 +27,77 @@ if (millis() - last >= 5000) {
 
 ## 公開メソッドの宣言
 
-呼び出すときは `M5.Power.` の後にメソッド名と引数を書きます。下記はヘッダーから抜粋した宣言です。型名の前は戻り値ではなく修飾子の場合があります。既定値は呼び出し時に省略できます。
+呼び出すときは `M5.Power.` の後にメソッド名と引数を書きます。下記はヘッダーから抜粋した宣言です。関数名の直前が戻り値の型です。void は値を返しません。既定値は呼び出し時に省略できます。
 
-- `battery_presence_t getBatteryPresence(void)`
-- `bool begin(void)`
-- `bool canReport(charge_state_t state)`
-- `bool getExtOutput(void)`
-- `bool getGroveOutput(std::uint8_t channel)`
-- `bool getUsbOutput(void)`
-- `bool isCharging(void)`
-- `bool setBatteryCharge(bool enable)`
-- `bool setChargeCurrent(std::uint16_t max_mA, std::uint16_t* applied_mA = nullptr)`
-- `bool setChargeVoltage(std::uint16_t max_mV, std::uint16_t* applied_mV = nullptr)`
-- `bool setExtOutput(bool enable, ext_port_mask_t port_mask = (ext_port_mask_t)0xFF)`
-- `bool setExtPortBusConfig(const ext_port_bus_t& config)`
-- `bool setGroveOutput(std::uint8_t channel, bool enable)`
-- `bool setUsbOutput(bool enable)`
-- `bool setVibration(uint8_t level)`
-- `bool timerSleep(const rtc_date_t& date, const rtc_time_t& time)`
-- `bool timerSleep(const rtc_time_t& time)`
-- `bool timerSleep(int seconds)`
-- `charge_state_set_t getChargeStateCaps(void)`
-- `charge_state_t getChargeState(void)`
-- `float getExtCurrent(ext_port_mask_t port_mask)`
-- `float getExtVoltage(ext_port_mask_t port_mask)`
-- `int16_t getBatteryVoltage(void)`
-- `int16_t getVBUSVoltage(void)`
-- `int32_t getBatteryCurrent(void)`
-- `pmic_t getType(void) const`
-- `std::int32_t getBatteryLevel(void)`
-- `std::uint8_t getChargeControlCaps(void)`
-- `std::uint8_t getPowerOutputCaps(void)`
-- `uint8_t getKeyState(void)`
-- `void deepSleep(std::uint64_t micro_seconds = sleep_no_timer, bool touch_wakeup = true)`
-- `void lightSleep(std::uint64_t micro_seconds = sleep_no_timer, bool touch_wakeup = true)`
-- `void powerOff(void)`
-- `void setExtPower(bool enable, ext_port_mask_t port_mask = (ext_port_mask_t)0xFF)`
-- `void setLed(uint8_t brightness = 255)`
+- `battery_presence_t getBatteryPresence(void)`  
+  バッテリー接続の判定結果を取得。
+- `bool begin(void)`  
+  電源管理機能を初期化。
+- `bool canReport(charge_state_t state)`  
+  指定した充電状態を判別できるか確認。
+- `bool getExtOutput(void)`  
+  外部給電の状態を取得。
+- `bool getGroveOutput(std::uint8_t channel)`  
+  Groveチャンネルの給電状態を取得。
+- `bool getUsbOutput(void)`  
+  USB出力の状態を取得。
+- `bool isCharging(void)`  
+  充電中かを真偽値で返す。
+- `bool setBatteryCharge(bool enable)`  
+  充電機能の有効・無効を設定。
+- `bool setChargeCurrent(std::uint16_t max_mA, std::uint16_t* applied_mA = nullptr)`  
+  充電電流の上限をmAで指定。電池と基板の仕様を要確認。
+- `bool setChargeVoltage(std::uint16_t max_mV, std::uint16_t* applied_mV = nullptr)`  
+  充電電圧をmVで指定。電池と基板の仕様を要確認。
+- `bool setExtOutput(bool enable, ext_port_mask_t port_mask = (ext_port_mask_t)0xFF)`  
+  マスクで選んだ外部ポートの給電を切り替える。
+- `bool setExtPortBusConfig(const ext_port_bus_t& config)`  
+  外部ポートのバス構成を設定。
+- `bool setGroveOutput(std::uint8_t channel, bool enable)`  
+  Groveチャンネルの給電を切り替える。
+- `bool setUsbOutput(bool enable)`  
+  USB出力の給電を切り替える。
+- `bool setVibration(uint8_t level)`  
+  対応機種の振動を制御。
+- `bool timerSleep(const rtc_date_t& date, const rtc_time_t& time)`  
+  秒数またはRTCの日時を指定して休止。
+- `bool timerSleep(const rtc_time_t& time)`  
+  秒数またはRTCの日時を指定して休止。
+- `bool timerSleep(int seconds)`  
+  秒数またはRTCの日時を指定して休止。
+- `charge_state_set_t getChargeStateCaps(void)`  
+  取得できる充電状態の集合を返す。
+- `charge_state_t getChargeState(void)`  
+  充電の状態を列挙値で返す。
+- `float getExtCurrent(ext_port_mask_t port_mask)`  
+  指定した外部ポートの電流を取得。
+- `float getExtVoltage(ext_port_mask_t port_mask)`  
+  指定した外部ポートの電圧を取得。
+- `int16_t getBatteryVoltage(void)`  
+  電池電圧を取得。
+- `int16_t getVBUSVoltage(void)`  
+  バス電圧を取得。
+- `int32_t getBatteryCurrent(void)`  
+  電池電流を取得。非対応で0の場合あり。
+- `pmic_t getType(void) const`  
+  電源管理デバイスの種別を取得。
+- `std::int32_t getBatteryLevel(void)`  
+  推定残量を百分率で取得。
+- `std::uint8_t getChargeControlCaps(void)`  
+  充電制御で設定可能な項目を取得。
+- `std::uint8_t getPowerOutputCaps(void)`  
+  電源出力の対応機能を取得。
+- `uint8_t getKeyState(void)`  
+  電源キーの状態を読み取る。
+- `void deepSleep(std::uint64_t micro_seconds = sleep_no_timer, bool touch_wakeup = true)`  
+  深い休止に移行。タイマー単位はマイクロ秒。
+- `void lightSleep(std::uint64_t micro_seconds = sleep_no_timer, bool touch_wakeup = true)`  
+  軽い休止に移行。タイマー単位はマイクロ秒。
+- `void powerOff(void)`  
+  本体の電源停止を要求。
+- `void setExtPower(bool enable, ext_port_mask_t port_mask = (ext_port_mask_t)0xFF)`  
+  外部給電の切り替え。戻り値なし。
+- `void setLed(uint8_t brightness = 255)`  
+  電源系LEDの明るさを指定。
 
 [公式ヘッダー（161dff3）](https://github.com/m5stack/M5Unified/blob/161dff312b44daf9ffc53d2522c5a26a935c63fd/src/utility/Power_Class.hpp) · [ライセンス](../../m5-license.txt)

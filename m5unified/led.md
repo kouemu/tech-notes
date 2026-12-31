@@ -23,24 +23,41 @@ if (M5.Led.isEnabled() && M5.Led.getCount()) {
 
 ## 公開メソッドの宣言
 
-呼び出すときは `M5.Led.` の後にメソッド名と引数を書きます。下記はヘッダーから抜粋した宣言です。型名の前は戻り値ではなく修飾子の場合があります。既定値は呼び出し時に省略できます。
+呼び出すときは `M5.Led.` の後にメソッド名と引数を書きます。下記はヘッダーから抜粋した宣言です。関数名の直前が戻り値の型です。void は値を返しません。既定値は呼び出し時に省略できます。
 
-- `LED_Base* getLedInstancePtr(void) const`
-- `LED_Base::led_type_t getLedType(size_t index) const`
-- `RGBColor* getBuffer(void)`
-- `bool begin(void)`
-- `bool isEnabled(void) const`
-- `size_t getCount(void) const`
-- `void display(void)`
-- `void setAllColor(T c)`
-- `void setAllColor(const RGBColor& color)`
-- `void setAllColor(uint8_t red, uint8_t green, uint8_t blue)`
-- `void setAutoDisplay(bool enable)`
-- `void setBrightness(uint8_t brightness)`
-- `void setColor(size_t index, T c)`
-- `void setColor(size_t index, const RGBColor& color)`
-- `void setColor(size_t index, uint8_t red, uint8_t green, uint8_t blue)`
-- `void setColors(const T* values, size_t index = 0, size_t length = INT32_MAX)`
-- `void setLedInstance(std::shared_ptr<LED_Base> instance)`
+- `LED_Base* getLedInstancePtr(void) const`  
+  LEDドライバーを取得。
+- `LED_Base::led_type_t getLedType(size_t index) const`  
+  LEDの種別を取得。
+- `RGBColor* getBuffer(void)`  
+  色バッファを参照。
+- `bool begin(void)`  
+  LEDを初期化。
+- `bool isEnabled(void) const`  
+  LEDの有効状態を確認。
+- `size_t getCount(void) const`  
+  LEDの個数を返す。
+- `void display(void)`  
+  バッファの内容を実際のLEDへ送信。
+- `void setAllColor(T c)`  
+  すべてのLEDを同じ色にする。
+- `void setAllColor(const RGBColor& color)`  
+  すべてのLEDを同じ色にする。
+- `void setAllColor(uint8_t red, uint8_t green, uint8_t blue)`  
+  すべてのLEDを同じ色にする。
+- `void setAutoDisplay(bool enable)`  
+  色変更時の自動反映を切り替える。
+- `void setBrightness(uint8_t brightness)`  
+  全体の明るさを指定。
+- `void setColor(size_t index, T c)`  
+  指定位置の色を変更。
+- `void setColor(size_t index, const RGBColor& color)`  
+  指定位置の色を変更。
+- `void setColor(size_t index, uint8_t red, uint8_t green, uint8_t blue)`  
+  指定位置の色を変更。
+- `void setColors(const T* values, size_t index = 0, size_t length = INT32_MAX)`  
+  複数の色をまとめて設定。
+- `void setLedInstance(std::shared_ptr<LED_Base> instance)`  
+  使用するLEDドライバーを設定。
 
 [公式ヘッダー（161dff3）](https://github.com/m5stack/M5Unified/blob/161dff312b44daf9ffc53d2522c5a26a935c63fd/src/utility/LED_Class.hpp) · [ライセンス](../../m5-license.txt)

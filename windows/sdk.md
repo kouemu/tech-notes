@@ -18,11 +18,11 @@ permalink: /windows/sdk/
 <button id="more" hidden>次の25件</button>
 <noscript>検索にはJavaScriptが必要です。</noscript>
 </div>
-<script src="{{ '/windows/sdk.js' | relative_url }}"></script>
+<script src="{{ '/windows/sdk.js' | relative_url }}?v=2"></script>
 
 ## 検索結果の読み方
 
-項目を開くと型と引数の並びを表示します。例えば MessageBoxW の第1引数は親ウィンドウ、第2引数は本文、第3引数はタイトル、第4引数はボタンとアイコンの指定です。関数ごとの入出力、失敗時の値、対応OS、必要なライブラリはリンク先の Microsoft Learn で確認できます。候補リンクが開けないときは隣の検索リンクを使います。
+項目を開くとSDKから抽出した宣言と、主な型の読み方が表示されます。代表的な項目には個別の機能説明も付けています。例えば MessageBoxW の第1引数は親ウィンドウ、第2引数は本文、第3引数はタイトル、第4引数はボタンとアイコンの指定です。関数ごとの入出力、失敗時の値、対応OS、必要なライブラリはリンク先の Microsoft Learn で確認できます。候補リンクが開けないときは隣の検索リンクを使います。
 
 ## 収録範囲
 

@@ -64,3 +64,5 @@ main table{display:block;overflow:auto;border-collapse:collapse;background:white
 #stage .near{background:linear-gradient(115deg,transparent 23%,#69eed9 23% 25%,transparent 25% 76%,#69eed9 76% 78%,transparent 78%)}
 #stage:after{content:"";position:absolute;inset:8%;border:1px dashed #ffffff66}
 .tool select{max-width:100%}#beats{font-size:14px}#beats td,#beats th{min-width:5em;padding:7px}
+
+main li:has(>code:first-child){padding:.35em 0}main li>code:first-child{font-family:Consolas,monospace}main li{margin-bottom:.35em}main ul,main ol{padding-left:1.4em}.tool ul{font-size:14px}.tool details[open] summary{margin-bottom:12px}.tool details code{display:block;padding:12px}.tool button{margin:3px 0}

@@ -34,32 +34,57 @@ if (key.wasDoubleClicked()) Serial.println("double");
 
 ## 公開メソッドの宣言
 
-呼び出すときは `M5.BtnA.` の後にメソッド名と引数を書きます。下記はヘッダーから抜粋した宣言です。型名の前は戻り値ではなく修飾子の場合があります。既定値は呼び出し時に省略できます。
+呼び出すときは `M5.BtnA.` の後にメソッド名と引数を書きます。下記はヘッダーから抜粋した宣言です。関数名の直前が戻り値の型です。void は値を返しません。既定値は呼び出し時に省略できます。
 
-- `bool isHolding(void) const`
-- `bool isPressed(void) const`
-- `bool isReleased(void) const`
-- `bool pressedFor(std::uint32_t ms) const`
-- `bool releasedFor(std::uint32_t ms) const`
-- `bool wasChangePressed(void) const`
-- `bool wasClicked(void) const`
-- `bool wasDecideClickCount(void) const`
-- `bool wasDoubleClicked(void) const`
-- `bool wasHold(void) const`
-- `bool wasPressed(void) const`
-- `bool wasReleaseFor(std::uint32_t ms) const`
-- `bool wasReleased(void) const`
-- `bool wasReleasedAfterHold(void) const`
-- `bool wasSingleClicked(void) const`
-- `button_state_t getState(void) const`
-- `std::uint32_t getDebounceThresh(void) const`
-- `std::uint32_t getHoldThresh(void) const`
-- `std::uint32_t getUpdateMsec(void) const`
-- `std::uint32_t lastChange(void) const`
-- `std::uint8_t getClickCount(void) const`
-- `void setDebounceThresh(std::uint32_t msec)`
-- `void setHoldThresh(std::uint32_t msec)`
-- `void setRawState(std::uint32_t msec, bool press)`
-- `void setState(std::uint32_t msec, button_state_t state)`
+- `bool isHolding(void) const`  
+  長押し継続中かを判定。
+- `bool isPressed(void) const`  
+  現在押されているか。
+- `bool isReleased(void) const`  
+  現在離されているか。
+- `bool pressedFor(std::uint32_t ms) const`  
+  指定ミリ秒以上押し続けているか。
+- `bool releasedFor(std::uint32_t ms) const`  
+  離してから指定ミリ秒以上経過。
+- `bool wasChangePressed(void) const`  
+  押下状態が前回から変化したか。
+- `bool wasClicked(void) const`  
+  短押しを離した瞬間。
+- `bool wasDecideClickCount(void) const`  
+  連続クリックの回数が確定した瞬間。
+- `bool wasDoubleClicked(void) const`  
+  2回クリックが確定した瞬間。
+- `bool wasHold(void) const`  
+  長押しの成立時に1回。
+- `bool wasPressed(void) const`  
+  押し始めた瞬間。
+- `bool wasReleaseFor(std::uint32_t ms) const`  
+  指定ミリ秒以上押してから離した瞬間。
+- `bool wasReleased(void) const`  
+  押下から解放へ変わった瞬間。
+- `bool wasReleasedAfterHold(void) const`  
+  長押し後に離した瞬間。
+- `bool wasSingleClicked(void) const`  
+  1回クリックが確定した瞬間。
+- `button_state_t getState(void) const`  
+  現在のイベント種別を取得。
+- `std::uint32_t getDebounceThresh(void) const`  
+  チャタリング除去の設定値。
+- `std::uint32_t getHoldThresh(void) const`  
+  長押しの設定値。
+- `std::uint32_t getUpdateMsec(void) const`  
+  最後に更新した時刻。
+- `std::uint32_t lastChange(void) const`  
+  最後に状態が変化した時刻。
+- `std::uint8_t getClickCount(void) const`  
+  連続クリックの回数を取得。
+- `void setDebounceThresh(std::uint32_t msec)`  
+  チャタリング除去時間をミリ秒で設定。
+- `void setHoldThresh(std::uint32_t msec)`  
+  長押し判定までの時間を設定。
+- `void setRawState(std::uint32_t msec, bool press)`  
+  時刻と未処理の押下値を入力。
+- `void setState(std::uint32_t msec, button_state_t state)`  
+  指定時刻のボタン状態を直接設定。
 
 [公式ヘッダー（161dff3）](https://github.com/m5stack/M5Unified/blob/161dff312b44daf9ffc53d2522c5a26a935c63fd/src/utility/Button_Class.hpp) · [ライセンス](../../m5-license.txt)

@@ -25,38 +25,69 @@ if (M5.Rtc.isEnabled() && M5.Rtc.getDateTime(&dt)) {
 
 ## 公開メソッドの宣言
 
-呼び出すときは `M5.Rtc.` の後にメソッド名と引数を書きます。下記はヘッダーから抜粋した宣言です。型名の前は戻り値ではなく修飾子の場合があります。既定値は呼び出し時に省略できます。
+呼び出すときは `M5.Rtc.` の後にメソッド名と引数を書きます。下記はヘッダーから抜粋した宣言です。関数名の直前が戻り値の型です。void は値を返しません。既定値は呼び出し時に省略できます。
 
-- `RTC_Base* getRtcInstancePtr(void) const`
-- `bool begin(I2C_Class* i2c = nullptr, board_t board = board_t::board_unknown)`
-- `bool canSetAlarm(const rtc_date_t* date, const rtc_time_t* time) const`
-- `bool clearIRQ(void)`
-- `bool disableIRQ(void)`
-- `bool getDate(rtc_date_t* date) const`
-- `bool getDateTime(rtc_date_t* date, rtc_time_t* time) const`
-- `bool getDateTime(rtc_datetime_t* datetime) const`
-- `bool getIRQstatus(void)`
-- `bool getTime(rtc_time_t* time) const`
-- `bool getVoltLow(void)`
-- `bool hasTimerIRQ(void) const`
-- `bool init(I2C_Class* i2c = nullptr)`
-- `bool isEnabled(void) const`
-- `bool setAlarmIRQ(const rtc_date_t &date, const rtc_time_t &time)`
-- `bool setAlarmIRQ(const rtc_date_t* date, const rtc_time_t* time)`
-- `bool setAlarmIRQ(const rtc_time_t &time)`
-- `bool setAlarmIRQ(const tm* datetime)`
-- `bool setDate(const rtc_date_t& date)`
-- `bool setDate(const rtc_date_t* date)`
-- `bool setDateTime(const rtc_date_t* date, const rtc_time_t* time)`
-- `bool setDateTime(const rtc_datetime_t& datetime)`
-- `bool setDateTime(const rtc_datetime_t* datetime)`
-- `bool setDateTime(const tm* datetime)`
-- `bool setTime(const rtc_time_t& time)`
-- `bool setTime(const rtc_time_t* time)`
-- `bool setTimerIRQ(std::uint32_t timer_msec, std::uint32_t* applied_msec = nullptr)`
-- `rtc_date_t getDate(void) const`
-- `rtc_datetime_t getDateTime(void) const`
-- `rtc_time_t getTime(void) const`
-- `void setSystemTimeFromRtc(struct timezone* tz = nullptr)`
+- `RTC_Base* getRtcInstancePtr(void) const`  
+  RTCドライバーへのポインターを取得。
+- `bool begin(I2C_Class* i2c = nullptr, board_t board = board_t::board_unknown)`  
+  RTCを初期化。
+- `bool canSetAlarm(const rtc_date_t* date, const rtc_time_t* time) const`  
+  指定したアラーム条件を設定できるか調べる。
+- `bool clearIRQ(void)`  
+  割り込みフラグを消去。
+- `bool disableIRQ(void)`  
+  割り込みを無効化。
+- `bool getDate(rtc_date_t* date) const`  
+  日付のみを読み出す。
+- `bool getDateTime(rtc_date_t* date, rtc_time_t* time) const`  
+  日付と時刻を読み出す。
+- `bool getDateTime(rtc_datetime_t* datetime) const`  
+  日付と時刻を読み出す。
+- `bool getIRQstatus(void)`  
+  割り込み状態を取得。
+- `bool getTime(rtc_time_t* time) const`  
+  時刻のみを読み出す。
+- `bool getVoltLow(void)`  
+  電圧低下フラグを確認。
+- `bool hasTimerIRQ(void) const`  
+  タイマー割り込みへの対応を確認。
+- `bool init(I2C_Class* i2c = nullptr)`  
+  I²Cを指定して初期化。
+- `bool isEnabled(void) const`  
+  RTCが有効か確認。
+- `bool setAlarmIRQ(const rtc_date_t &date, const rtc_time_t &time)`  
+  指定日時などにアラーム割り込みを設定。
+- `bool setAlarmIRQ(const rtc_date_t* date, const rtc_time_t* time)`  
+  指定日時などにアラーム割り込みを設定。
+- `bool setAlarmIRQ(const rtc_time_t &time)`  
+  指定日時などにアラーム割り込みを設定。
+- `bool setAlarmIRQ(const tm* datetime)`  
+  指定日時などにアラーム割り込みを設定。
+- `bool setDate(const rtc_date_t& date)`  
+  日付を設定。
+- `bool setDate(const rtc_date_t* date)`  
+  日付を設定。
+- `bool setDateTime(const rtc_date_t* date, const rtc_time_t* time)`  
+  日付と時刻をRTCへ設定。
+- `bool setDateTime(const rtc_datetime_t& datetime)`  
+  日付と時刻をRTCへ設定。
+- `bool setDateTime(const rtc_datetime_t* datetime)`  
+  日付と時刻をRTCへ設定。
+- `bool setDateTime(const tm* datetime)`  
+  日付と時刻をRTCへ設定。
+- `bool setTime(const rtc_time_t& time)`  
+  時刻を設定。
+- `bool setTime(const rtc_time_t* time)`  
+  時刻を設定。
+- `bool setTimerIRQ(std::uint32_t timer_msec, std::uint32_t* applied_msec = nullptr)`  
+  タイマー割り込みを設定。
+- `rtc_date_t getDate(void) const`  
+  日付のみを読み出す。
+- `rtc_datetime_t getDateTime(void) const`  
+  日付と時刻を読み出す。
+- `rtc_time_t getTime(void) const`  
+  時刻のみを読み出す。
+- `void setSystemTimeFromRtc(struct timezone* tz = nullptr)`  
+  RTCの日時をシステム時計に反映。
 
 [公式ヘッダー（161dff3）](https://github.com/m5stack/M5Unified/blob/161dff312b44daf9ffc53d2522c5a26a935c63fd/src/utility/RTC_Class.hpp) · [ライセンス](../../m5-license.txt)
